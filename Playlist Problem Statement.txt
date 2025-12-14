@@ -1,0 +1,68 @@
+1) how to handle api versoining
+2) API limit
+3) how to handle data consistency in microservice
+4) how to convert monolithic application into microservice
+5) how to handle exception in spring boot
+6) how to discover service in spring boot
+7) how to handle transection in spring boot
+ 
+
+
+
+EXAMPLE 1
+Input:addSong("Bohemian Rhapsody", "Queen")
+addSong("Hotel California", "Eagles")
+addSong("Imagine", "John Lennon")
+getCurrentSong()
+skipForward()
+getCurrentSong()
+removeSong(2)
+getCurrentSong()
+skipBackward()
+getCurrentSong()
+
+Output:Bohemian Rhapsody by Queen
+Hotel California by Eagles
+Imagine by John Lennon
+Bohemian Rhapsody by Queen
+
+Explanation:First, three songs are added to the playlist. The current song is initially the first one (Bohemian Rhapsody). After skipping forward, it moves to Hotel California. After removing the second song (Hotel California), the current song becomes Imagine (since we were at position 2). Finally, skipping backward moves to Bohemian Rhapsody.
+
+EXAMPLE 2
+Input:addSong("Yesterday", "The Beatles")
+getCurrentSong()
+skipForward()
+getCurrentSong()
+skipForward()
+getCurrentSong()
+skipBackward()
+getCurrentSong()
+removeSong(1)
+getCurrentSong()
+addSong("Hey Jude", "The Beatles")
+getCurrentSong()
+
+Output:Yesterday by The Beatles
+Yesterday by The Beatles
+Yesterday by The Beatles
+Yesterday by The Beatles
+No songs in playlist
+Hey Jude by The Beatles
+
+Explanation:With only one song in the playlist, skipping forward or backward keeps us at the same song. After removing the only song, getCurrentSong reports an empty playlist. Adding a new song makes it the current song.
+
+Requirements
+1
+Create a data structure to represent a song with title and artist attributes
+2
+Implement a playlist that supports adding a song at the end
+3
+Implement removing a song by its position in the playlist (1-indexed)
+4
+Implement a skip forward operation that moves the current song pointer to the next song
+5
+Implement a skip backward operation that moves the current song pointer to the previous song
+6
+Implement a getCurrentSong function that returns the title and artist of the current song
+7
+Handle edge cases like empty playlists and invalid operations appropriately

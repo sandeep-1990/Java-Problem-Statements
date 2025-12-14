@@ -1,0 +1,27 @@
+https://interview.codejudge.io/8b106ac770444a58904c376ef985f3c1?user_type=DEVELOPER
+
+
+
+/*
+
+You are given an m x n grid where each cell can have one of three values:
+
+0 representing an empty cell,
+1 representing a non virus infected system, or
+2 representing a virus infected system.
+
+Every minute, any non virus system that is connected to any 4-directionally virus infected system becomes virus infected system.
+Return the minimum number of minutes that must elapse so that all system become virus infected.
+
+Input: grid =
+[
+[2,1,1],
+[1,1,0],
+[0,1,1]
+]
+
+Output: 4
+
+ */
+
+Q : 
